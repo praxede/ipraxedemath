@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanderson Praxede · Professor de Matemática</title>
+<meta name="description" content="Aulas particulares de Matemática com o professor Wanderson Praxede. Veja os valores e agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f8fb; --grid:#d6e4ee; --ink:#14213d; --muted:#4a5a73;
+  --blue:#2446e0; --blue-dark:#1a33b0; --marker:#ffd93d; --card:#ffffff; --line:#14213d;
+  --wa:#1fa855;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+section{padding:4rem 0}
+.sec-title{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;margin-bottom:.5rem}
+.sec-sub{color:var(--muted);max-width:38rem;margin:0 0 2rem}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font:800 1.15rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--marker)}
+
+/* hero */
+.hero{padding:4.5rem 0 3.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%)}
+.hero p{max-width:32rem;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 1.75rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;font:700 1rem "Nunito Sans",sans-serif;padding:.8rem 1.35rem;border:2px solid var(--line);border-radius:.4rem;text-decoration:none;cursor:pointer;color:var(--ink);background:var(--card);box-shadow:4px 4px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.plot{background:var(--card);border:2px solid var(--line);border-radius:.5rem;box-shadow:6px 6px 0 var(--line);padding:.75rem}
+.plot svg{display:block;width:100%;height:auto}
+.curve{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
+
+/* aulas */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:.5rem;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.card.featured{box-shadow:6px 6px 0 var(--blue)}
+.card h3{font-size:1.35rem}
+.price{font:800 2rem "Bricolage Grotesque",sans-serif}
+.price small{font:600 .95rem "Nunito Sans",sans-serif;color:var(--muted)}
+.card ul{margin:0;padding-left:1.1rem;color:var(--muted);flex:1}
+.tag{align-self:flex-start;background:var(--marker);font-weight:700;font-size:.85rem;padding:.1rem .55rem;border-radius:.3rem}
+.card .btn{text-align:center;margin-top:.4rem}
+.note{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
+
+/* agendamento */
+.agenda{background:var(--card);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;max-width:48rem}
+label{display:flex;flex-direction:column;gap:.3rem;font-weight:700}
+input,select,textarea{font:400 1rem "Nunito Sans",sans-serif;padding:.65rem .75rem;border:2px solid var(--line);border-radius:.4rem;background:#fff;color:var(--ink)}
+textarea{min-height:5rem;resize:vertical}
+.full{grid-column:1/-1}
+
+/* videos e redes */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem}
+.video{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.5rem;overflow:hidden}
+.video .thumb{aspect-ratio:16/9;background:var(--ink);display:grid;place-items:center}
+.video .thumb svg{width:3.2rem;height:3.2rem}
+.video .meta{padding:1rem}
+.video strong{display:block;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.video:hover{box-shadow:5px 5px 0 var(--marker)}
+.socials{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+
+footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+
+/* WhatsApp fixo */
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.1rem;border:2px solid var(--line);border-radius:3rem;box-shadow:4px 4px 0 var(--line)}
+.fab:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo">Wanderson Praxede</a>
+    <nav aria-label="Seções">
+      <a href="#aulas">Aulas e valores</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Matemática que <span>faz sentido</span>.</h1>
+      <p>Sou o professor Wanderson Praxede. Nas minhas aulas particulares, você entende o porquê de cada conta, e não só decora o passo a passo.</p>
+      <div class="btns">
+        <a class="btn primary" href="#agendar">Agendar uma aula</a>
+        <a class="btn" href="#aulas">Ver valores</a>
+      </div>
+    </div>
+    <div class="plot" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <defs>
+          <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
+            <path d="M25 0H0V25" fill="none" stroke="#d6e4ee" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <line x1="0" y1="225" x2="400" y2="225" stroke="#14213d" stroke-width="2"/>
+        <line x1="200" y1="0" x2="200" y2="300" stroke="#14213d" stroke-width="2"/>
+        <path class="curve" d="M40 20 Q200 430 360 20" fill="none" stroke="#2446e0" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="200" cy="225" r="6" fill="#ffd93d" stroke="#14213d" stroke-width="2"/>
+        <text x="212" y="245" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" fill="#14213d">y = ax² + bx + c</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- AULAS E VALORES -->
+<section id="aulas">
+  <div class="wrap">
+    <h2 class="sec-title">Aulas e valores</h2>
+    <p class="sec-sub">Escolha o formato que cabe na sua rotina. Os valores abaixo são exemplos: troque pelos seus.</p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Aula avulsa</h3>
+        <div class="price">R$ 80 <small>/ hora</small></div>
+        <ul>
+          <li>Tire dúvidas pontuais</li>
+          <li>Ideal para revisar antes da prova</li>
+          <li>Online ou presencial</li>
+        </ul>
+        <!-- FUTURO: troque este botão pelo link de pagamento, ex.: <a class="btn primary" href="LINK_DE_PAGAMENTO">Pagar</a> -->
+        <button class="btn" type="button" data-aula="Aula avulsa (1h)">Quero esta aula</button>
+      </article>
+
+      <article class="card featured">
+        <span class="tag">Mais escolhido</span>
+        <h3>Pacote 4 aulas</h3>
+        <div class="price">R$ 280 <small>/ mês</small></div>
+        <ul>
+          <li>1 aula por semana</li>
+          <li>Acompanhamento do conteúdo da escola</li>
+          <li>Lista de exercícios após cada aula</li>
+        </ul>
+        <button class="btn primary" type="button" data-aula="Pacote 4 aulas">Quero este pacote</button>
+      </article>
+
+      <article class="card">
+        <h3>Pacote 8 aulas</h3>
+        <div class="price">R$ 520 <small>/ mês</small></div>
+        <ul>
+          <li>2 aulas por semana</li>
+          <li>Reforço intensivo para vestibular, ENEM ou recuperação</li>
+          <li>Plano de estudos personalizado</li>
+        </ul>
+        <button class="btn" type="button" data-aula="Pacote 8 aulas">Quero este pacote</button>
+      </article>
+    </div>
+    <p class="note">Dúvida sobre qual formato escolher? Chame no WhatsApp que eu te ajudo.</p>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendar" class="agenda">
+  <div class="wrap">
+    <h2 class="sec-title">Agende sua aula</h2>
+    <p class="sec-sub">Preencha os dados e o WhatsApp abre com a mensagem pronta. Eu confirmo o horário por lá.</p>
+
+    <form id="form-agenda">
+      <label>Seu nome
+        <input type="text" id="nome" required autocomplete="name">
+      </label>
+      <label>Aula
+        <select id="aula" required>
+          <option value="">Escolha uma opção</option>
+          <option>Aula avulsa (1h)</option>
+          <option>Pacote 4 aulas</option>
+          <option>Pacote 8 aulas</option>
+        </select>
+      </label>
+      <label>Formato
+        <select id="formato" required>
+          <option>Online</option>
+          <option>Presencial</option>
+        </select>
+      </label>
+      <label>Dia preferido
+        <input type="date" id="dia" required>
+      </label>
+      <label>Horário preferido
+        <select id="hora" required>
+          <option>08:00</option><option>09:00</option><option>10:00</option>
+          <option>14:00</option><option>15:00</option><option>16:00</option>
+          <option>17:00</option><option>18:00</option><option>19:00</option>
+          <option>20:00</option>
+        </select>
+      </label>
+      <label class="full">Em que você precisa de ajuda? (opcional)
+        <textarea id="obs" placeholder="Ex.: funções do 1º grau, prova na sexta"></textarea>
+      </label>
+      <div class="full">
+        <button class="btn wa" type="submit">Enviar pelo WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="wrap">
+    <h2 class="sec-title">Vídeos</h2>
+    <p class="sec-sub">Aulas gratuitas para você estudar no seu ritmo.</p>
+
+    <div class="videos">
+      <!-- Troque cada href pelo link do seu vídeo e o título/descrição pelo que preferir -->
+      <a class="video" href="https://www.youtube.com/" target="_blank" rel="noopener">
+        <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ffd93d"/></svg></div>
+        <div class="meta"><strong>Título do vídeo 1</strong>Breve descrição do que o aluno vai aprender.</div>
+      </a>
+      <a class="video" href="https://www.youtube.com/" target="_blank" rel="noopener">
+        <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ffd93d"/></svg></div>
+        <div class="meta"><strong>Título do vídeo 2</strong>Breve descrição do que o aluno vai aprender.</div>
+      </a>
+      <a class="video" href="https://www.youtube.com/" target="_blank" rel="noopener">
+        <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ffd93d"/></svg></div>
+        <div class="meta"><strong>Título do vídeo 3</strong>Breve descrição do que o aluno vai aprender.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REDES -->
+<section id="redes" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec-title">Me siga</h2>
+    <div class="socials">
+      <!-- Troque os links pelos seus perfis -->
+      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="ano"></span> Wanderson Praxede · Professor de Matemática</div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  // ====== CONFIGURAÇÃO: troque aqui se mudar de número ======
+  var WHATSAPP = "5511987495743"; // 55 (Brasil) + 11 (DDD) + número
+
+  function wa(texto){
+    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+  }
+
+  // botão fixo
+  document.getElementById("fab").href = wa("Olá, professor Wanderson! Vim pelo seu site e gostaria de saber mais sobre as aulas.");
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // data mínima = hoje
+  var dia = document.getElementById("dia");
+  dia.min = new Date().toISOString().split("T")[0];
+
+  // botões "Quero esta aula" preenchem o formulário
+  document.querySelectorAll("[data-aula]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("aula").value = b.dataset.aula;
+      document.getElementById("agendar").scrollIntoView({behavior:"smooth"});
+      document.getElementById("nome").focus({preventScroll:true});
+    });
+  });
+
+  // envio: monta a mensagem e abre o WhatsApp
+  document.getElementById("form-agenda").addEventListener("submit", function(e){
+    e.preventDefault();
+    var partes = document.getElementById("dia").value.split("-");
+    var dataBR = partes[2] + "/" + partes[1] + "/" + partes[0];
+    var obs = document.getElementById("obs").value.trim();
+    var msg = "Olá, professor Wanderson! Gostaria de agendar uma aula.\n\n" +
+      "Nome: " + document.getElementById("nome").value.trim() + "\n" +
+      "Aula: " + document.getElementById("aula").value + "\n" +
+      "Formato: " + document.getElementById("formato").value + "\n" +
+      "Dia: " + dataBR + "\n" +
+      "Horário: " + document.getElementById("hora").value +
+      (obs ? "\nPreciso de ajuda com: " + obs : "");
+    window.open(wa(msg), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
