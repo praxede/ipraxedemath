@@ -158,22 +158,22 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
       <article class="card featured">
         <span class="tag">Mais escolhido</span>
         <h3>Pacote 4 aulas</h3>
-        <div class="price">R$ 350 <small>/ 4 aulas</small></div>
+        <div class="price">R$ 340 <small>/ 4 aulas</small></div>
         <ul>
           <li>1 aula por semana</li>
-          <li>R$ 87,50 por aula</li>
           <li>Acompanhamento do conteúdo da escola</li>
+          <li>Lista de exercícios após cada aula</li>
         </ul>
         <button class="btn primary" type="button" data-aula="Pacote 4 aulas">Quero este pacote</button>
       </article>
 
       <article class="card">
         <h3>Pacote 8 aulas</h3>
-        <div class="price">R$ 700 <small>/ 8 aulas</small></div>
+        <div class="price">R$ 650 <small>/ 8 aulas</small></div>
         <ul>
           <li>2 aulas por semana</li>
-          <li>R$ 87,50 por aula</li>
           <li>Reforço intensivo para vestibular, ENEM ou recuperação</li>
+          <li>Plano de estudos personalizado</li>
         </ul>
         <button class="btn" type="button" data-aula="Pacote 8 aulas">Quero este pacote</button>
       </article>
@@ -278,7 +278,7 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </main>
 
 <footer>
-  <div class="wrap">© <span id="ano"></span> Wanderson Praxede · Matemática<br>Site desenvolvido por <strong>PraxLabs</strong></div>
+  <div class="wrap">Prof. Praxede · Matemática<br>Desenvolvido por <strong>PraxLabs</strong></div>
 </footer>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
@@ -296,7 +296,6 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
   // botão fixo
   document.getElementById("fab").href = wa("Olá, professor Wanderson! Vim pelo seu site e gostaria de saber mais sobre as aulas.");
-  document.getElementById("ano").textContent = new Date().getFullYear();
 
   // data mínima = hoje
   var dia = document.getElementById("dia");
