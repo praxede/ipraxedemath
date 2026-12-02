@@ -58,7 +58,7 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decorat
 .plot svg{display:block;width:100%;height:auto}
 .curve{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s .3s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.curve,.heroline path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
 
 /* aulas */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem}
@@ -95,6 +95,26 @@ textarea{min-height:5rem;resize:vertical}
 
 footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
 
+
+/* matematica decorativa */
+.symbols{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;font-family:"Bricolage Grotesque",serif;font-weight:800;color:var(--blue)}
+.symbols span{position:absolute;opacity:.07;line-height:1}
+.symbols .g{color:var(--marker)}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.heroline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;filter:drop-shadow(0 0 6px rgba(245,176,65,.55))}
+.heroline path{fill:none;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 3.2s .2s ease-out forwards}
+.wave{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cpath d='M0 12Q20 -4 40 12T80 12' fill='none' stroke='%236aa8ff' stroke-width='2' stroke-opacity='.55'/%3E%3C/svg%3E") repeat-x center}
+/* laboratorio de funcoes */
+.lab{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:start}
+.lab canvas{width:100%;aspect-ratio:10/7;display:block;background:#0a1120;border:2px solid var(--line);border-radius:.5rem}
+.ctrl{display:grid;gap:1rem}
+.ctrl label{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.ctrl input[type=range]{width:100%;accent-color:var(--marker);padding:0;border:0;background:none}
+.eq{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--marker)}
+.info{color:var(--muted);margin:0;font-size:.98rem}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+
 /* WhatsApp fixo */
 .fab{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.1rem;border:2px solid var(--line);border-radius:3rem;box-shadow:4px 4px 0 var(--line)}
 .fab:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
@@ -106,6 +126,7 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </style>
 </head>
 <body>
+<div class="symbols" aria-hidden="true"><span class="" style="left:6%;top:8%;font-size:5rem;transform:rotate(-12deg)">∑</span><span class="g" style="left:88%;top:12%;font-size:6rem;transform:rotate(10deg)">π</span><span class="g" style="left:14%;top:38%;font-size:4rem;transform:rotate(8deg)">√</span><span class="" style="left:80%;top:45%;font-size:7rem;transform:rotate(-6deg)">∫</span><span class="" style="left:8%;top:70%;font-size:5rem;transform:rotate(0deg)">∞</span><span class="g" style="left:90%;top:78%;font-size:5rem;transform:rotate(14deg)">Δ</span><span class="" style="left:45%;top:90%;font-size:4rem;transform:rotate(-8deg)">θ</span><span class="g" style="left:60%;top:28%;font-size:4rem;transform:rotate(-10deg)">x²</span><span class="" style="left:30%;top:60%;font-size:5rem;transform:rotate(12deg)">÷</span><span class="g" style="left:70%;top:92%;font-size:4rem;transform:rotate(6deg)">%</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -123,6 +144,11 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 <!-- HERO -->
 <section class="hero">
+  <svg class="heroline" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#f5b041"/></linearGradient></defs>
+    <path d="M-20 330C180 330 260 70 470 70S720 350 930 210 1130 40 1230 90" stroke="url(#hl)" stroke-width="3"/>
+    <path d="M-20 380C250 380 330 140 560 140S820 380 1230 150" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".6"/>
+  </svg>
   <div class="wrap">
     <div>
       <h1>Matemática que <span>faz sentido</span>.</h1>
@@ -135,6 +161,8 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
     <div class="photo"><img src="foto.jpg" alt="Professor Wanderson Praxede sorrindo, de braços cruzados" width="800" height="800"></div>
   </div>
 </section>
+
+<div class="wave" aria-hidden="true"></div>
 
 <!-- AULAS E VALORES -->
 <section id="aulas">
@@ -237,6 +265,26 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
   </div>
 </section>
 
+<!-- LABORATORIO DE FUNCOES -->
+<section id="funcao">
+  <div class="wrap">
+    <h2 class="sec-title">Brinque com a função</h2>
+    <p class="sec-sub">Mexa nos controles e veja a parábola mudar. É assim que eu gosto de ensinar: vendo o que acontece, e não só decorando fórmula.</p>
+    <div class="lab">
+      <canvas id="graf" aria-label="Gráfico da função y = ax² + bx + c"></canvas>
+      <div class="ctrl">
+        <div class="eq" id="eq" aria-live="polite"></div>
+        <label>a <output id="oa"></output><input type="range" id="ga" min="-3" max="3" step="0.1" value="1"></label>
+        <label>b <output id="ob"></output><input type="range" id="gb" min="-6" max="6" step="0.1" value="-2"></label>
+        <label>c <output id="oc"></output><input type="range" id="gc" min="-8" max="8" step="0.1" value="-3"></label>
+        <p class="info" id="info"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"></div>
+
 <!-- VIDEOS -->
 <section id="videos">
   <div class="wrap">
@@ -325,6 +373,57 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
       (obs ? "\nPreciso de ajuda com: " + obs : "");
     window.open(wa(msg), "_blank", "noopener");
   });
+</script>
+<script>
+(function(){
+  var cv=document.getElementById("graf"); if(!cv) return;
+  var ctx=cv.getContext("2d"), ids=["a","b","c"], el={};
+  ids.forEach(function(k){el[k]=document.getElementById("g"+k);});
+  function f1(n){return (Math.round(n*100)/100).toString().replace(".",",").replace("-","−");}
+  function eq(a,b,c){
+    var t=[]; if(a)t.push({v:a,s:"x²"}); if(b)t.push({v:b,s:"x"}); if(c)t.push({v:c,s:""});
+    if(!t.length) return "y = 0";
+    return "y = "+t.map(function(k,i){
+      var abs=Math.abs(k.v), num=(abs===1&&k.s)?"":f1(abs), body=num+k.s;
+      return i===0 ? (k.v<0?"−":"")+body : " "+(k.v<0?"−":"+")+" "+body;
+    }).join("");
+  }
+  function draw(){
+    var a=Math.round(el.a.value*10)/10, b=Math.round(el.b.value*10)/10, c=Math.round(el.c.value*10)/10;
+    document.getElementById("oa").textContent=f1(a);
+    document.getElementById("ob").textContent=f1(b);
+    document.getElementById("oc").textContent=f1(c);
+    document.getElementById("eq").textContent=eq(a,b,c);
+    var dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    var RX=10, RY=7;
+    function X(x){return (x+RX)/(2*RX)*w;} function Y(y){return h-(y+RY)/(2*RY)*h;}
+    ctx.lineWidth=1; ctx.strokeStyle="rgba(106,168,255,.16)";
+    for(var i=-RX;i<=RX;i++){ctx.beginPath();ctx.moveTo(X(i),0);ctx.lineTo(X(i),h);ctx.stroke();}
+    for(var j=-RY;j<=RY;j++){ctx.beginPath();ctx.moveTo(0,Y(j));ctx.lineTo(w,Y(j));ctx.stroke();}
+    ctx.strokeStyle="rgba(234,240,255,.7)"; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,w,h); ctx.clip();
+    ctx.strokeStyle="#f5b041"; ctx.lineWidth=3; ctx.shadowColor="rgba(245,176,65,.7)"; ctx.shadowBlur=10; ctx.beginPath();
+    for(var px=0;px<=w;px+=2){var x=px/w*2*RX-RX, y=a*x*x+b*x+c; if(px===0)ctx.moveTo(px,Y(y)); else ctx.lineTo(px,Y(y));}
+    ctx.stroke(); ctx.shadowBlur=0;
+    var msg="";
+    if(a!==0){
+      var vx=-b/(2*a), vy=c-b*b/(4*a);
+      ctx.fillStyle="#6aa8ff"; ctx.beginPath(); ctx.arc(X(vx),Y(vy),5,0,7); ctx.fill();
+      var d=b*b-4*a*c, r;
+      if(d>1e-9){var q=Math.sqrt(d); r="Raízes: x = "+f1((-b-q)/(2*a))+" e x = "+f1((-b+q)/(2*a));}
+      else if(Math.abs(d)<=1e-9){r="Uma raiz: x = "+f1(-b/(2*a));}
+      else r="Sem raízes reais: a parábola não toca o eixo x.";
+      msg="Vértice: ("+f1(vx)+"; "+f1(vy)+")<br>"+r+"<br>Concavidade para "+(a>0?"cima":"baixo")+".";
+    } else { msg="Com a = 0 não existe parábola: é uma reta."; }
+    ctx.restore();
+    document.getElementById("info").innerHTML=msg;
+  }
+  ids.forEach(function(k){el[k].addEventListener("input",draw);});
+  window.addEventListener("resize",draw);
+  draw();
+})();
 </script>
 </body>
 </html>
