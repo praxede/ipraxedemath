@@ -140,8 +140,6 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
   <path id="tgl" fill="none" stroke="url(#tg)" stroke-width="12" stroke-opacity=".12" stroke-linecap="round"/>
   <path id="tb" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
   <path id="t2" fill="none" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".5" stroke-linecap="round"/>
-  <path id="tc" fill="none" stroke="#ffe3a3" stroke-width="4" stroke-linecap="round"/>
-  <path id="c2" fill="none" stroke="#ffe3a3" stroke-width="3" stroke-linecap="round"/>
   <circle id="thead" class="hd" r="22" fill="url(#th)"/>
   <circle id="h2" class="hd" r="14" fill="url(#th)"/>
 </svg>
@@ -281,14 +279,14 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 <section id="funcao">
   <div class="wrap">
     <h2 class="sec-title">Brinque com a função</h2>
-    <p class="sec-sub">Mexa nos controles e veja a parábola mudar. É assim que eu gosto de ensinar: vendo o que acontece, e não só decorando fórmula.</p>
+    <p class="sec-sub">Ela se mexe sozinha, mas é só pegar um controle e brincar: ela para enquanto você mexe e volta a andar depois de 10 segundos. É assim que eu gosto de ensinar: vendo o que acontece, e não só decorando fórmula.</p>
     <div class="lab">
       <canvas id="graf" aria-label="Gráfico da função y = ax² + bx + c"></canvas>
       <div class="ctrl">
         <div class="eq" id="eq" aria-live="polite"></div>
-        <label>a <output id="oa"></output><input type="range" id="ga" min="-3" max="3" step="0.1" value="1"></label>
-        <label>b <output id="ob"></output><input type="range" id="gb" min="-6" max="6" step="0.1" value="-2"></label>
-        <label>c <output id="oc"></output><input type="range" id="gc" min="-8" max="8" step="0.1" value="-3"></label>
+        <label>a <output id="oa"></output><input type="range" id="ga" min="-3" max="3" step="0.01" value="1"></label>
+        <label>b <output id="ob"></output><input type="range" id="gb" min="-6" max="6" step="0.01" value="-2"></label>
+        <label>c <output id="oc"></output><input type="range" id="gc" min="-8" max="8" step="0.01" value="-3"></label>
         <p class="info" id="info"></p>
       </div>
     </div>
@@ -391,6 +389,7 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
   var cv=document.getElementById("graf"); if(!cv) return;
   var ctx=cv.getContext("2d"), ids=["a","b","c"], el={};
   ids.forEach(function(k){el[k]=document.getElementById("g"+k);});
+  var cur={a:1,b:-2,c:-3}, lastText=0;
   function f1(n){return (Math.round(n*100)/100).toString().replace(".",",").replace("-","−");}
   function eq(a,b,c){
     var t=[]; if(a)t.push({v:a,s:"x²"}); if(b)t.push({v:b,s:"x"}); if(c)t.push({v:c,s:""});
@@ -400,14 +399,17 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
       return i===0 ? (k.v<0?"−":"")+body : " "+(k.v<0?"−":"+")+" "+body;
     }).join("");
   }
-  function draw(){
-    var a=Math.round(el.a.value*10)/10, b=Math.round(el.b.value*10)/10, c=Math.round(el.c.value*10)/10;
-    document.getElementById("oa").textContent=f1(a);
-    document.getElementById("ob").textContent=f1(b);
-    document.getElementById("oc").textContent=f1(c);
-    document.getElementById("eq").textContent=eq(a,b,c);
+  function draw(force){
+    var a=cur.a, b=cur.b, c=cur.c, now=performance.now(), textDue=(force===true)||now-lastText>100;
+    if(textDue){
+      var ra=Math.round(a*10)/10, rb=Math.round(b*10)/10, rc=Math.round(c*10)/10;
+      document.getElementById("oa").textContent=f1(ra);
+      document.getElementById("ob").textContent=f1(rb);
+      document.getElementById("oc").textContent=f1(rc);
+      document.getElementById("eq").textContent=eq(ra,rb,rc);
+    }
     var dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
-    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    var pw=Math.round(w*dpr), ph2=Math.round(h*dpr); if(cv.width!==pw||cv.height!==ph2){cv.width=pw; cv.height=ph2;} ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
     var RX=10, RY=7;
     function X(x){return (x+RX)/(2*RX)*w;} function Y(y){return h-(y+RY)/(2*RY)*h;}
     ctx.lineWidth=1; ctx.strokeStyle="rgba(106,168,255,.16)";
@@ -430,18 +432,45 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
       msg="Vértice: ("+f1(vx)+"; "+f1(vy)+")<br>"+r+"<br>Concavidade para "+(a>0?"cima":"baixo")+".";
     } else { msg="Com a = 0 não existe parábola: é uma reta."; }
     ctx.restore();
-    document.getElementById("info").innerHTML=msg;
+    if(textDue){ document.getElementById("info").innerHTML=msg; lastText=now; }
   }
-  ids.forEach(function(k){el[k].addEventListener("input",draw);});
   window.addEventListener("resize",draw);
-  draw();
+  function sync(){ ids.forEach(function(k){ cur[k]=parseFloat(el[k].value); }); }
+  draw(true);
+  // movimento automático: para quando a pessoa mexe e volta após 10 s parado
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var amp={a:2,b:4,c:5}, fr={a:0.35,b:0.23,c:0.17}, ph={a:0,b:0,c:0};
+  var auto=true, holding=false, lastTouch=0, visible=true;
+  function setPhases(now){ ids.forEach(function(k){ var v=Math.max(-1,Math.min(1,cur[k]/amp[k])); ph[k]=Math.asin(v)-fr[k]*now/1000; }); }
+  function stop(){ auto=false; lastTouch=performance.now(); }
+  ids.forEach(function(k){
+    var r=el[k];
+    r.addEventListener("input",function(){ stop(); sync(); draw(true); });
+    r.addEventListener("pointerdown",function(){ holding=true; stop(); });
+    r.addEventListener("keydown",function(e){
+      stop(); var d={ArrowRight:0.1,ArrowUp:0.1,ArrowLeft:-0.1,ArrowDown:-0.1}[e.key];
+      if(d){ e.preventDefault(); r.value=Math.round((parseFloat(r.value)+d)*10)/10; sync(); draw(true); }
+    });
+  });
+  function release(){ if(holding){ holding=false; lastTouch=performance.now(); } }
+  window.addEventListener("pointerup",release); window.addEventListener("pointercancel",release);
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(cv);
+  if(!reduce){
+    setPhases(performance.now());
+    (function tick(now){
+      if(auto){
+        if(visible){ ids.forEach(function(k){ cur[k]=amp[k]*Math.sin(fr[k]*now/1000+ph[k]); el[k].value=cur[k]; }); draw(); }
+      } else if(!holding && now-lastTouch>=10000){ setPhases(now); auto=true; }
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
 })();
 </script>
 <script>
 (function(){
   var svg=document.getElementById("trail"); if(!svg) return;
   function $(i){return document.getElementById(i);}
-  var tb=$("tb"),tgl=$("tgl"),tc=$("tc"),t2=$("t2"),c2=$("c2"),h1=$("thead"),h2=$("h2"),grad=$("tg");
+  var tb=$("tb"),tgl=$("tgl"),t2=$("t2"),h1=$("thead"),h2=$("h2"),grad=$("tg");
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var L1=0,L2=0,H=0,done=false,t0=performance.now(),INTRO=3500;
   function wave(W,h,amp,lam,ph){var d="",cx=W/2;for(var y=0;y<=h;y+=6){d+=(y?"L":"M")+(cx+amp*Math.sin(y/lam*6.2832+ph)).toFixed(1)+" "+y+" ";}return d;}
@@ -451,11 +480,10 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
     H=Math.max(document.documentElement.scrollHeight,window.innerHeight);
     svg.style.height=H+"px"; svg.setAttribute("viewBox","0 0 "+W+" "+H);
     var amp=Math.min(W*0.4,420), d1=wave(W,H,amp,1200,0.6), d2=wave(W,H,amp*0.8,1500,2.6);
-    [tb,tgl,tc].forEach(function(p){p.setAttribute("d",d1);});
-    t2.setAttribute("d",d2); c2.setAttribute("d",d2);
+    [tb,tgl].forEach(function(p){p.setAttribute("d",d1);});
+    t2.setAttribute("d",d2);
     grad.setAttribute("y2",H);
     L1=tb.getTotalLength(); L2=t2.getTotalLength();
-    tc.style.strokeDasharray="150 "+L1; c2.style.strokeDasharray="90 "+L2;
     [tb,tgl].forEach(function(p){p.style.strokeDasharray=done?"none":L1;});
     t2.style.strokeDasharray=done?"none":L2;
   }
@@ -469,9 +497,9 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
     }
     if(done&&!reduce){
       var tm=(el-INTRO)/1000, s1=(tm*80)%L1, s2=(tm*55+L2*0.5)%L2, p,f;
-      f=fade(s1,L1); tc.style.strokeDashoffset=150-s1; tc.style.opacity=f; h1.style.opacity=f;
+      f=fade(s1,L1); h1.style.opacity=f;
       p=tb.getPointAtLength(s1); h1.setAttribute("cx",p.x); h1.setAttribute("cy",p.y);
-      f=fade(s2,L2); c2.style.strokeDashoffset=90-s2; c2.style.opacity=f; h2.style.opacity=f;
+      f=fade(s2,L2); h2.style.opacity=f;
       p=t2.getPointAtLength(s2); h2.setAttribute("cx",p.x); h2.setAttribute("cy",p.y);
     }
     if(!(done&&reduce)) requestAnimationFrame(frame);
