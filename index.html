@@ -58,7 +58,7 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decorat
 .plot svg{display:block;width:100%;height:auto}
 .curve{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s .3s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.curve,.heroline path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
 
 /* aulas */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem}
@@ -97,13 +97,17 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 
 /* matematica decorativa */
+#trail{position:absolute;top:0;left:0;width:100%;height:0;z-index:-1;pointer-events:none;overflow:hidden}
+#thead{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#thead{display:none}}
+.agenda{background:rgba(14,22,38,.88)!important}
+
 .symbols{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;font-family:"Bricolage Grotesque",serif;font-weight:800;color:var(--blue)}
-.symbols span{position:absolute;opacity:.07;line-height:1}
+.symbols span{position:absolute;opacity:.14;line-height:1}
 .symbols .g{color:var(--marker)}
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
-.heroline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;filter:drop-shadow(0 0 6px rgba(245,176,65,.55))}
-.heroline path{fill:none;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 3.2s .2s ease-out forwards}
 .wave{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cpath d='M0 12Q20 -4 40 12T80 12' fill='none' stroke='%236aa8ff' stroke-width='2' stroke-opacity='.55'/%3E%3C/svg%3E") repeat-x center}
 /* laboratorio de funcoes */
 .lab{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:start}
@@ -126,8 +130,21 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </style>
 </head>
 <body>
-<div class="symbols" aria-hidden="true"><span class="" style="left:6%;top:8%;font-size:5rem;transform:rotate(-12deg)">∑</span><span class="g" style="left:88%;top:12%;font-size:6rem;transform:rotate(10deg)">π</span><span class="g" style="left:14%;top:38%;font-size:4rem;transform:rotate(8deg)">√</span><span class="" style="left:80%;top:45%;font-size:7rem;transform:rotate(-6deg)">∫</span><span class="" style="left:8%;top:70%;font-size:5rem;transform:rotate(0deg)">∞</span><span class="g" style="left:90%;top:78%;font-size:5rem;transform:rotate(14deg)">Δ</span><span class="" style="left:45%;top:90%;font-size:4rem;transform:rotate(-8deg)">θ</span><span class="g" style="left:60%;top:28%;font-size:4rem;transform:rotate(-10deg)">x²</span><span class="" style="left:30%;top:60%;font-size:5rem;transform:rotate(12deg)">÷</span><span class="g" style="left:70%;top:92%;font-size:4rem;transform:rotate(6deg)">%</span></div>
+<div class="symbols" aria-hidden="true"><span class="" style="left:8%;top:3%;font-size:3rem;transform:rotate(-14deg)">∑</span><span class="g" style="left:41%;top:2%;font-size:3rem;transform:rotate(14deg)">π</span><span class="" style="left:56%;top:2%;font-size:6rem;transform:rotate(-14deg)">√</span><span class="g" style="left:82%;top:8%;font-size:3rem;transform:rotate(18deg)">∫</span><span class="g" style="left:5%;top:20%;font-size:3rem;transform:rotate(18deg)">∞</span><span class="" style="left:37%;top:18%;font-size:4rem;transform:rotate(-16deg)">Δ</span><span class="g" style="left:62%;top:19%;font-size:6rem;transform:rotate(-9deg)">θ</span><span class="" style="left:86%;top:24%;font-size:4rem;transform:rotate(-12deg)">x²</span><span class="" style="left:12%;top:42%;font-size:5rem;transform:rotate(-12deg)">÷</span><span class="g" style="left:36%;top:35%;font-size:3rem;transform:rotate(-5deg)">%</span><span class="" style="left:61%;top:41%;font-size:5rem;transform:rotate(11deg)">∂</span><span class="g" style="left:87%;top:40%;font-size:5rem;transform:rotate(-3deg)">±</span><span class="g" style="left:15%;top:59%;font-size:4rem;transform:rotate(-13deg)">∠</span><span class="" style="left:37%;top:57%;font-size:5rem;transform:rotate(10deg)">φ</span><span class="g" style="left:58%;top:63%;font-size:3rem;transform:rotate(14deg)">λ</span><span class="" style="left:85%;top:60%;font-size:4rem;transform:rotate(13deg)">≠</span><span class="" style="left:10%;top:79%;font-size:3rem;transform:rotate(17deg)">²</span><span class="g" style="left:37%;top:78%;font-size:5rem;transform:rotate(3deg)">³</span><span class="" style="left:64%;top:75%;font-size:6rem;transform:rotate(-14deg)">Ω</span><span class="g" style="left:91%;top:79%;font-size:6rem;transform:rotate(-14deg)">≈</span><span class="g" style="left:4%;top:93%;font-size:6rem;transform:rotate(0deg)">f(x)</span><span class="" style="left:39%;top:95%;font-size:5rem;transform:rotate(-17deg)">log</span><span class="g" style="left:67%;top:89%;font-size:3rem;transform:rotate(13deg)">sen</span><span class="" style="left:79%;top:93%;font-size:4rem;transform:rotate(-3deg)">μ</span></div>
 
+<svg id="trail" aria-hidden="true">
+  <defs>
+    <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#f5b041"/></linearGradient>
+    <radialGradient id="th"><stop offset="0" stop-color="#fff2c9"/><stop offset=".35" stop-color="#f5b041"/><stop offset="1" stop-color="#f5b041" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path id="tgl" fill="none" stroke="url(#tg)" stroke-width="12" stroke-opacity=".12" stroke-linecap="round"/>
+  <path id="tb" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
+  <path id="t2" fill="none" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".5" stroke-linecap="round"/>
+  <path id="tc" fill="none" stroke="#ffe3a3" stroke-width="4" stroke-linecap="round"/>
+  <path id="c2" fill="none" stroke="#ffe3a3" stroke-width="3" stroke-linecap="round"/>
+  <circle id="thead" class="hd" r="22" fill="url(#th)"/>
+  <circle id="h2" class="hd" r="14" fill="url(#th)"/>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#topo">Prof. Praxede<small>Matemática</small></a>
@@ -144,11 +161,6 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 <!-- HERO -->
 <section class="hero">
-  <svg class="heroline" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#f5b041"/></linearGradient></defs>
-    <path d="M-20 330C180 330 260 70 470 70S720 350 930 210 1130 40 1230 90" stroke="url(#hl)" stroke-width="3"/>
-    <path d="M-20 380C250 380 330 140 560 140S820 380 1230 150" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".6"/>
-  </svg>
   <div class="wrap">
     <div>
       <h1>Matemática que <span>faz sentido</span>.</h1>
@@ -423,6 +435,51 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
   ids.forEach(function(k){el[k].addEventListener("input",draw);});
   window.addEventListener("resize",draw);
   draw();
+})();
+</script>
+<script>
+(function(){
+  var svg=document.getElementById("trail"); if(!svg) return;
+  function $(i){return document.getElementById(i);}
+  var tb=$("tb"),tgl=$("tgl"),tc=$("tc"),t2=$("t2"),c2=$("c2"),h1=$("thead"),h2=$("h2"),grad=$("tg");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var L1=0,L2=0,H=0,done=false,t0=performance.now(),INTRO=3500;
+  function wave(W,h,amp,lam,ph){var d="",cx=W/2;for(var y=0;y<=h;y+=6){d+=(y?"L":"M")+(cx+amp*Math.sin(y/lam*6.2832+ph)).toFixed(1)+" "+y+" ";}return d;}
+  function build(){
+    svg.style.height="0px";
+    var W=document.documentElement.clientWidth;
+    H=Math.max(document.documentElement.scrollHeight,window.innerHeight);
+    svg.style.height=H+"px"; svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var amp=Math.min(W*0.4,420), d1=wave(W,H,amp,1200,0.6), d2=wave(W,H,amp*0.8,1500,2.6);
+    [tb,tgl,tc].forEach(function(p){p.setAttribute("d",d1);});
+    t2.setAttribute("d",d2); c2.setAttribute("d",d2);
+    grad.setAttribute("y2",H);
+    L1=tb.getTotalLength(); L2=t2.getTotalLength();
+    tc.style.strokeDasharray="150 "+L1; c2.style.strokeDasharray="90 "+L2;
+    [tb,tgl].forEach(function(p){p.style.strokeDasharray=done?"none":L1;});
+    t2.style.strokeDasharray=done?"none":L2;
+  }
+  function fade(s,L){return Math.max(0,Math.min(1,s/90,(L-s)/90));}
+  function frame(now){
+    var el=now-t0, i=reduce?1:Math.min(1,el/INTRO), e=1-Math.pow(1-i,3);
+    if(!done){
+      tb.style.strokeDashoffset=tgl.style.strokeDashoffset=L1*(1-e);
+      t2.style.strokeDashoffset=L2*(1-e);
+      if(i>=1){done=true;[tb,tgl,t2].forEach(function(p){p.style.strokeDasharray="none";p.style.strokeDashoffset=0;});}
+    }
+    if(done&&!reduce){
+      var tm=(el-INTRO)/1000, s1=(tm*80)%L1, s2=(tm*55+L2*0.5)%L2, p,f;
+      f=fade(s1,L1); tc.style.strokeDashoffset=150-s1; tc.style.opacity=f; h1.style.opacity=f;
+      p=tb.getPointAtLength(s1); h1.setAttribute("cx",p.x); h1.setAttribute("cy",p.y);
+      f=fade(s2,L2); c2.style.strokeDashoffset=90-s2; c2.style.opacity=f; h2.style.opacity=f;
+      p=t2.getPointAtLength(s2); h2.setAttribute("cx",p.x); h2.setAttribute("cy",p.y);
+    }
+    if(!(done&&reduce)) requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize",build);
+  window.addEventListener("load",build);
+  if(window.ResizeObserver) new ResizeObserver(function(){ if(Math.abs(document.documentElement.scrollHeight-H)>4) build(); }).observe(document.body);
+  build(); requestAnimationFrame(frame);
 })();
 </script>
 </body>
