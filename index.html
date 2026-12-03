@@ -119,6 +119,36 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 .info{color:var(--muted);margin:0;font-size:.98rem}
 @media (max-width:760px){.lab{grid-template-columns:1fr}}
 
+/* abas e torre de hanoi */
+[hidden]{display:none!important}
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab,.chip{font:700 1rem "Nunito Sans",sans-serif;padding:.5rem 1.1rem;border:2px solid var(--line);border-radius:3rem;background:var(--card);color:var(--ink);cursor:pointer}
+.tab:hover,.chip:hover{border-color:var(--marker)}
+.tab[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--marker);color:#0b1020;border-color:var(--marker)}
+.hanoi{max-width:48rem}
+.hbar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.hn{display:flex;gap:.6rem;flex-wrap:wrap}
+.pegs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.peg{position:relative;height:14rem;display:flex;flex-direction:column-reverse;align-items:center;padding:0 .3rem .6rem;background:rgba(10,17,32,.75);border:2px solid var(--line);border-radius:.5rem;cursor:pointer;color:var(--ink)}
+.peg::before{content:"";position:absolute;bottom:.6rem;left:50%;width:.55rem;height:82%;transform:translateX(-50%);background:#2f4573;border-radius:.3rem}
+.peg:hover{border-color:var(--marker)}
+.peg.sel{border-color:var(--marker);box-shadow:0 0 22px rgba(245,176,65,.35)}
+.peg.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.disc{position:relative;z-index:1;height:1.6rem;margin-top:3px;border-radius:.8rem;border:2px solid rgba(255,255,255,.35)}
+.peg.sel .disc:last-child{transform:translateY(-14px)}
+.disc.drop{animation:drop .3s ease-out}
+@keyframes drop{from{transform:translateY(-40px)}}
+.hcount{margin:1rem 0 .3rem;font-weight:700}
+
+.quiz{max-width:40rem;background:var(--card);border:2px solid var(--line);border-radius:.5rem;padding:1.5rem}
+.qtext{font:800 1.4rem/1.3 "Bricolage Grotesque",sans-serif;margin:0 0 1.2rem}
+.qbtns{display:flex;gap:.8rem;flex-wrap:wrap}
+.qbtns .btn:disabled{cursor:default;transform:none;box-shadow:4px 4px 0 var(--line)}
+.btn.ok{background:#1f9d5c;color:#fff;border-color:#1f9d5c}
+.btn.bad{background:#d6455b;color:#fff;border-color:#d6455b}
+.qfb{margin:1rem 0 .8rem;min-height:3.2rem}
+
 /* WhatsApp fixo */
 .fab{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.1rem;border:2px solid var(--line);border-radius:3rem;box-shadow:4px 4px 0 var(--line)}
 .fab:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
@@ -149,6 +179,7 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
     <nav aria-label="Seções">
       <a href="#aulas">Aulas e valores</a>
       <a href="#agendar">Agendar</a>
+      <a href="#pratica">Matemática na prática</a>
       <a href="#videos">Vídeos</a>
       <a href="#redes">Redes</a>
     </nav>
@@ -276,10 +307,17 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </section>
 
 <!-- LABORATORIO DE FUNCOES -->
-<section id="funcao">
+<section id="pratica">
   <div class="wrap">
-    <h2 class="sec-title">Brinque com a função</h2>
-    <p class="sec-sub">Ela se mexe sozinha, mas é só pegar um controle e brincar: ela para enquanto você mexe e volta a andar depois de 10 segundos. É assim que eu gosto de ensinar: vendo o que acontece, e não só decorando fórmula.</p>
+    <h2 class="sec-title">Matemática na prática</h2>
+    <p class="sec-sub">É assim que eu gosto de ensinar: vendo o que acontece, e não só decorando fórmula. Mexa, teste e descubra.</p>
+    <div class="tabs" role="tablist" aria-label="Brincadeiras">
+      <button type="button" role="tab" id="tab-f" class="tab" aria-selected="true" aria-controls="pn-f">Função</button>
+      <button type="button" role="tab" id="tab-h" class="tab" aria-selected="false" aria-controls="pn-h">Torre de Hanói</button>
+      <button type="button" role="tab" id="tab-q" class="tab" aria-selected="false" aria-controls="pn-q">Quiz</button>
+    </div>
+    <div id="pn-f" role="tabpanel" aria-labelledby="tab-f">
+    <p class="sec-sub">Ela se mexe sozinha, mas é só pegar um controle e brincar: ela para enquanto você mexe e volta a andar depois de 10 segundos.</p>
     <div class="lab">
       <canvas id="graf" aria-label="Gráfico da função y = ax² + bx + c"></canvas>
       <div class="ctrl">
@@ -288,6 +326,42 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
         <label>b <output id="ob"></output><input type="range" id="gb" min="-6" max="6" step="0.01" value="-2"></label>
         <label>c <output id="oc"></output><input type="range" id="gc" min="-8" max="8" step="0.01" value="-3"></label>
         <p class="info" id="info"></p>
+      </div>
+    </div>
+    </div>
+    <div id="pn-h" role="tabpanel" aria-labelledby="tab-h" hidden>
+      <p class="sec-sub">Leve todos os discos para o pino da direita. Só pode mover um disco por vez, e nunca um maior sobre um menor. Toque no pino de onde o disco sai e depois no pino para onde ele vai.</p>
+      <div class="hanoi">
+        <div class="hbar">
+          <div class="hn" role="group" aria-label="Quantidade de discos">
+            <button type="button" class="chip" data-n="3" aria-pressed="true">3 discos</button>
+            <button type="button" class="chip" data-n="4" aria-pressed="false">4 discos</button>
+            <button type="button" class="chip" data-n="5" aria-pressed="false">5 discos</button>
+          </div>
+          <div class="hn">
+            <button type="button" class="btn" id="hreset">Reiniciar</button>
+            <button type="button" class="btn primary" id="hsolve">Ver a solução</button>
+          </div>
+        </div>
+        <div class="pegs" id="pegs"></div>
+        <p class="hcount">Movimentos: <strong id="hmoves">0</strong></p>
+        <p class="info" id="hmsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="pn-q" role="tabpanel" aria-labelledby="tab-q" hidden>
+      <p class="sec-sub">Verdadeiro ou falso? Aperte iniciar e vá respondendo. Depois de cada resposta eu explico o porquê.</p>
+      <div class="quiz">
+        <div id="qstart"><button type="button" class="btn primary" id="qgo">Iniciar</button></div>
+        <div id="qplay" hidden>
+          <p class="qtext" id="qtext"></p>
+          <div class="qbtns">
+            <button type="button" class="btn" data-a="V">Verdadeiro</button>
+            <button type="button" class="btn" data-a="F">Falso</button>
+          </div>
+          <p class="qfb" id="qfb" aria-live="polite"></p>
+          <button type="button" class="btn primary" id="qnext" hidden>Próxima</button>
+          <p class="hcount">Acertos seguidos: <strong id="qs">0</strong> · Recorde: <strong id="qb">0</strong></p>
+        </div>
       </div>
     </div>
   </div>
@@ -506,6 +580,202 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
   window.addEventListener("load",build);
   if(window.ResizeObserver) new ResizeObserver(function(){ if(Math.abs(document.documentElement.scrollHeight-H)>4) build(); }).observe(document.body);
   build(); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){ t.addEventListener("click",function(){
+    tabs.forEach(function(o){ var on=(o===t); o.setAttribute("aria-selected",on?"true":"false"); document.getElementById(o.getAttribute("aria-controls")).hidden=!on; });
+    window.dispatchEvent(new Event("resize"));
+  });});
+})();
+(function(){
+  var box=document.getElementById("pegs"); if(!box) return;
+  var N=3, pegs=[[],[],[]], moves=0, sel=-1, busy=false, won=false, timer=0, lastDest=-1;
+  var movesEl=document.getElementById("hmoves"), msg=document.getElementById("hmsg"), solveBtn=document.getElementById("hsolve");
+  var SUP={3:"³",4:"⁴",5:"⁵"};
+  var els=[0,1,2].map(function(i){ var b=document.createElement("button"); b.type="button"; b.className="peg"; b.addEventListener("click",function(){click(i);}); box.appendChild(b); return b; });
+  function color(s){ var t=N>1?(s-1)/(N-1):0, a=[61,139,255], b=[245,176,65]; return "rgb("+a.map(function(v,k){return Math.round(v+(b[k]-v)*t);}).join(",")+")"; }
+  function minMoves(){ return Math.pow(2,N)-1; }
+  function render(){
+    els.forEach(function(el,i){
+      el.innerHTML=""; el.classList.toggle("sel",sel===i);
+      pegs[i].forEach(function(s){ var d=document.createElement("span"); d.className="disc"; d.style.width=(N>1?30+(s-1)*(60/(N-1)):60)+"%"; d.style.background=color(s); el.appendChild(d); });
+      if(i===lastDest&&el.lastChild) el.lastChild.classList.add("drop");
+      el.setAttribute("aria-label","Pino "+(i+1)+", "+pegs[i].length+" discos");
+    });
+    movesEl.textContent=moves; solveBtn.textContent=busy?"Parar":"Ver a solução";
+  }
+  function reset(n){
+    clearTimeout(timer); busy=false; won=false; if(n) N=n;
+    pegs=[[],[],[]]; for(var s=N;s>=1;s--) pegs[0].push(s);
+    moves=0; sel=-1; lastDest=-1; msg.textContent="";
+    document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed",String(parseInt(c.dataset.n,10)===N)); });
+    render();
+  }
+  function tryMove(f,t){
+    if(!pegs[f].length) return false;
+    var s=pegs[f][pegs[f].length-1], top=pegs[t][pegs[t].length-1];
+    if(top&&top<s) return false;
+    pegs[t].push(pegs[f].pop()); moves++; lastDest=t; return true;
+  }
+  function finish(auto){
+    won=true; var m=minMoves(), f="2"+SUP[N]+" − 1 = "+m, extra="<br>Cada disco a mais dobra o trabalho e ainda soma um movimento.";
+    if(auto) msg.innerHTML="Pronto! Com "+N+" discos, o mínimo possível é "+f+" movimentos."+extra;
+    else if(moves===m) msg.innerHTML="Perfeito! Você fez no mínimo possível: "+f+" movimentos."+extra;
+    else msg.innerHTML="Você fez "+moves+" movimentos. O mínimo para "+N+" discos é "+f+". Dá para melhorar? Aperte Reiniciar!"+extra;
+  }
+  function flash(i){ els[i].classList.add("no"); setTimeout(function(){ els[i].classList.remove("no"); },380); }
+  function click(i){
+    if(busy||won) return;
+    if(sel<0){ if(pegs[i].length){ sel=i; msg.textContent=""; } render(); return; }
+    if(sel===i){ sel=-1; render(); return; }
+    var from=sel; sel=-1;
+    if(tryMove(from,i)){ render(); if(pegs[2].length===N) finish(false); }
+    else { msg.textContent="Um disco maior não pode ficar sobre um menor."; render(); flash(i); }
+  }
+  function gen(k,a,b,c,out){ if(!k) return; gen(k-1,a,c,b,out); out.push([a,b]); gen(k-1,c,b,a,out); }
+  function solve(){
+    if(busy){ reset(); return; }
+    reset(); busy=true; var list=[], idx=0; gen(N,0,2,1,list); render();
+    (function step(){
+      if(idx>=list.length){ busy=false; finish(true); render(); return; }
+      var m=list[idx++]; tryMove(m[0],m[1]); render(); timer=setTimeout(step,650);
+    })();
+  }
+  document.querySelectorAll(".chip").forEach(function(c){ c.addEventListener("click",function(){ reset(parseInt(c.dataset.n,10)); }); });
+  document.getElementById("hreset").addEventListener("click",function(){ reset(); });
+  solveBtn.addEventListener("click",solve);
+  reset(3);
+})();
+</script>
+<script>
+(function(){
+  var go=document.getElementById("qgo"); if(!go) return;
+  var Q=[
+    '0 é um número par.|V|0 ÷ 2 = 0, sem resto. Então 0 é par.',
+    '1 é um número primo.|F|Primo tem exatamente dois divisores. O 1 tem só um.',
+    '2 é o único número primo que é par.|V|Todo outro par é divisível por 2, então não é primo.',
+    '9 é um número primo.|F|9 = 3 × 3.',
+    'A soma dos ângulos internos de um triângulo é 360°.|F|É 180°. Os 360° são do quadrilátero.',
+    'Um quadrado é um tipo de retângulo.|V|Tem quatro ângulos retos, como todo retângulo.',
+    'Todo retângulo é um quadrado.|F|Só é quadrado se os quatro lados forem iguais.',
+    '√16 = 8.|F|√16 = 4, porque 4 × 4 = 16.',
+    '5² = 10.|F|5² = 5 × 5 = 25.',
+    'Qualquer número diferente de zero, elevado a 0, é igual a 1.|V|É uma convenção que mantém as regras das potências funcionando.',
+    '0,5 é igual a 1/2.|V|Metade de 1 é 0,5.',
+    '1/3 é maior que 1/2.|F|1/3 é cerca de 0,33 e 1/2 é 0,5.',
+    'O dobro de 15 é 30.|V|15 × 2 = 30.',
+    'Um triângulo equilátero tem apenas dois lados iguais.|F|O equilátero tem os três lados iguais. Dois lados iguais é o isósceles.',
+    'Um triângulo pode ter dois ângulos retos.|F|Só esses dois já somariam 180°, e ainda faltaria o terceiro ângulo.',
+    'O número π vale exatamente 3,14.|F|3,14 é só uma aproximação. O π tem infinitas casas decimais.',
+    'Todo múltiplo de 4 é par.|V|4 é par, então seus múltiplos também são.',
+    '51 é um número primo.|F|51 = 3 × 17.',
+    '10% de 200 é 10.|F|10% de 200 é 20, porque 200 ÷ 10 = 20.',
+    '50% de um número é a metade dele.|V|50% = 50/100 = 1/2.',
+    'Um hexágono tem 6 lados.|V|“Hexa” significa seis.',
+    'Um pentágono tem 6 lados.|F|Tem 5 lados. “Penta” significa cinco.',
+    '−3 é maior que −1.|F|Na reta, −1 fica à direita de −3, então −1 é maior.',
+    'O produto de dois números negativos é negativo.|F|É positivo. Por exemplo, (−2) × (−3) = 6.',
+    'A soma de dois números negativos é positiva.|F|É negativa. Por exemplo, −2 + (−3) = −5.',
+    'Dividir um número por zero dá 0.|F|A divisão por zero não é definida.',
+    'O número 0 é positivo.|F|Zero não é positivo nem negativo.',
+    'Um círculo tem infinitos eixos de simetria.|V|Qualquer reta que passe pelo centro divide o círculo em duas partes iguais.',
+    'O perímetro de um quadrado de lado 3 cm é 12 cm.|V|4 × 3 = 12.',
+    'A área de um quadrado de lado 3 cm é 6 cm².|F|É 3 × 3 = 9 cm².',
+    'Um dia tem 1.440 minutos.|V|24 × 60 = 1.440.',
+    '1 km equivale a 100 metros.|F|1 km = 1.000 metros.',
+    '1 litro equivale a 100 mililitros.|F|1 litro = 1.000 mililitros.',
+    'A média entre 4 e 10 é 6.|F|(4 + 10) ÷ 2 = 7.',
+    'O MMC de 2 e 3 é 6.|V|6 é o menor número que é múltiplo de 2 e de 3.',
+    'O MDC de 12 e 18 é 3.|F|O MDC é 6, o maior divisor comum.',
+    'Todo número terminado em 5 é par.|F|Termina em 5, então é ímpar. E é divisível por 5.',
+    'Um número é divisível por 3 quando a soma dos seus algarismos é divisível por 3.|V|Por exemplo, 123: 1 + 2 + 3 = 6, que é divisível por 3.',
+    'O número 124 é divisível por 3.|F|1 + 2 + 4 = 7, que não é divisível por 3.',
+    'O número 50 é um quadrado perfeito.|F|7² = 49 e 8² = 64, então o 50 fica no meio.',
+    'A raiz quadrada de 2 é um número inteiro.|F|√2 é cerca de 1,41..., um número irracional.',
+    'Um losango tem os quatro lados iguais.|V|É essa a definição de losango.',
+    'Um paralelogramo tem dois pares de lados paralelos.|V|Os lados opostos são paralelos.',
+    'Dois ângulos suplementares somam 90°.|F|Suplementares somam 180°. Os que somam 90° são complementares.',
+    'Dois ângulos complementares somam 90°.|V|Por exemplo, 30° e 60°.',
+    'Um ângulo de 90° é chamado de agudo.|F|Ele é reto. Agudo é menor que 90°.',
+    'Um ângulo de 120° é agudo.|F|Maior que 90°, ele é obtuso.',
+    'A diagonal de um quadrado é igual ao lado dele.|F|A diagonal é maior: lado × √2.',
+    'O volume de um cubo de aresta 2 cm é 6 cm³.|F|É 2 × 2 × 2 = 8 cm³.',
+    'A área de um triângulo é base vezes altura.|F|Falta dividir por 2: (base × altura) ÷ 2.',
+    'A área de um retângulo de 4 por 5 é 20.|V|4 × 5 = 20.',
+    'O número 15 é primo.|F|15 = 3 × 5.',
+    'Existem infinitos números primos.|V|Euclides provou isso há mais de 2.000 anos.',
+    'Todo número ímpar é primo.|F|9, 15 e 21 são ímpares e não são primos.',
+    'A soma de dois números ímpares é ímpar.|F|É par. Por exemplo, 3 + 5 = 8.',
+    'A soma de um número par com um ímpar é par.|F|É ímpar. Por exemplo, 4 + 3 = 7.',
+    'O produto de dois números ímpares é ímpar.|V|Por exemplo, 3 × 5 = 15.',
+    '2⁴ = 8.|F|2 × 2 × 2 × 2 = 16.',
+    '2⁵ = 32.|V|2 × 2 × 2 × 2 × 2 = 32.',
+    '10³ = 1.000.|V|10 × 10 × 10 = 1.000.',
+    '(−2)² = −4.|F|(−2) × (−2) = +4.',
+    '(−2)³ = −8.|V|(−2) × (−2) × (−2) = −8.',
+    'A raiz quadrada de 81 é 9.|V|9 × 9 = 81.',
+    'O fatorial de 4 (4!) é 24.|V|4 × 3 × 2 × 1 = 24.',
+    '0! = 1.|V|É uma definição matemática.',
+    'A fração 2/4 é equivalente a 1/3.|F|2/4 simplifica para 1/2.',
+    '3/4 é maior que 4/5.|F|3/4 = 0,75 e 4/5 = 0,8.',
+    '0,1 é maior que 0,09.|V|0,10 é maior que 0,09.',
+    '0,25 é igual a 1/4.|V|1 ÷ 4 = 0,25.',
+    'Toda dízima periódica pode ser escrita como fração.|V|Por exemplo, 0,333... = 1/3.',
+    '0,999... (com infinitos noves) é igual a 1.|V|São duas formas de escrever o mesmo número.',
+    'Todo número inteiro também é um número racional.|V|Por exemplo, 5 = 5/1.',
+    'O número π é racional.|F|O π é irracional: não pode ser escrito como fração.',
+    'A solução de x + 5 = 12 é x = 7.|V|12 − 5 = 7.',
+    'A solução de 2x = 10 é x = 20.|F|x = 10 ÷ 2 = 5.',
+    'Se x² = 25, então x só pode ser 5.|F|Também pode ser −5, pois (−5)² = 25.',
+    'O gráfico de y = 2x + 1 é uma reta.|V|Toda função do 1º grau tem como gráfico uma reta.',
+    'O gráfico de y = x² é uma reta.|F|É uma parábola.',
+    'A parábola de y = −x² tem concavidade para cima.|F|O sinal negativo vira a abertura para baixo.',
+    'O ponto (0, 0) é chamado de origem do plano cartesiano.|V|É onde os eixos x e y se cruzam.',
+    'No ponto (3, 5), o número 3 é a coordenada y.|F|O 3 é a coordenada x, e o 5 é a y.',
+    'A probabilidade de dar cara em uma moeda honesta é 1/3.|F|Há duas possibilidades igualmente prováveis, então é 1/2.',
+    'A probabilidade de um evento pode ser maior que 1.|F|Ela fica sempre entre 0 e 1.',
+    'Ao lançar um dado comum, a chance de sair 6 é 1/6.|V|São seis faces com a mesma chance.',
+    'Em um dado comum, as faces opostas sempre somam 7.|V|1 e 6, 2 e 5, 3 e 4.',
+    'Um triângulo retângulo tem um ângulo de 90°.|V|É isso que define o triângulo retângulo.',
+    'No triângulo retângulo, a hipotenusa é o lado oposto ao ângulo reto.|V|E é sempre o maior lado.',
+    'Um triângulo com lados 3, 4 e 6 é retângulo.|F|3² + 4² = 25, mas 6² = 36.',
+    'Existe um triângulo com lados 1, 2 e 5.|F|1 + 2 é menor que 5: os lados não se fecham.',
+    'A soma dos ângulos internos de um quadrilátero é 180°.|F|É 360°.',
+    'A moda de 2, 3, 3, 5 e 7 é 3.|V|Moda é o valor que mais aparece.',
+    'A mediana de 1, 3 e 9 é 3.|V|Mediana é o valor do meio.',
+    'A média de 2, 3 e 10 é 5.|V|(2 + 3 + 10) ÷ 3 = 5.',
+    'Um número e o seu oposto sempre somam zero.|V|Por exemplo, 7 + (−7) = 0.',
+    'O inverso de 2 é −2.|F|−2 é o oposto. O inverso de 2 é 1/2.',
+    'Um metro tem 100 centímetros.|V|“Centi” significa centésimo.',
+    'Um ano comum tem 366 dias.|F|Tem 365. O ano bissexto é que tem 366.',
+    'O número 1 milhão tem cinco zeros.|F|1.000.000 tem seis zeros.',
+    '0,5 é menor que 0,05.|F|0,5 é dez vezes maior que 0,05.',
+    'Se a e b são números reais, então a + b = b + a.|V|É a propriedade comutativa da adição.'
+  ];
+  var deck=[], cur=null, streak=0, best=0, locked=false, last=-1;
+  var $=function(i){return document.getElementById(i);};
+  var btns=document.querySelectorAll(".qbtns .btn");
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function next(){
+    if(!deck.length){ deck=shuffle(Q.map(function(_,i){return i;})); if(deck[deck.length-1]===last){ deck.unshift(deck.pop()); } }
+    last=deck.pop(); var p=Q[last].split("|"); cur={t:p[0],a:p[1],e:p[2]}; locked=false;
+    $("qtext").textContent=cur.t; $("qfb").textContent=""; $("qnext").hidden=true;
+    btns.forEach(function(b){ b.disabled=false; b.className="btn"; });
+  }
+  function answer(a){
+    if(locked) return; locked=true;
+    var ok=(a===cur.a); streak=ok?streak+1:0; if(streak>best) best=streak;
+    $("qs").textContent=streak; $("qb").textContent=best;
+    btns.forEach(function(b){ b.disabled=true; if(b.dataset.a===cur.a) b.className="btn ok"; else if(b.dataset.a===a) b.className="btn bad"; });
+    $("qfb").textContent=(ok?"Certo! ":"Errou. ")+"É "+(cur.a==="V"?"verdadeiro":"falso")+". "+cur.e;
+    $("qnext").hidden=false; $("qnext").focus();
+  }
+  go.addEventListener("click",function(){ $("qstart").hidden=true; $("qplay").hidden=false; next(); });
+  btns.forEach(function(b){ b.addEventListener("click",function(){ answer(b.dataset.a); }); });
+  $("qnext").addEventListener("click",next);
 })();
 </script>
 </body>
