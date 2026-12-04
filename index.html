@@ -165,13 +165,16 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 <svg id="trail" aria-hidden="true">
   <defs>
     <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#f5b041"/></linearGradient>
+    <radialGradient id="thw"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dbe8ff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
     <radialGradient id="th"><stop offset="0" stop-color="#fff2c9"/><stop offset=".35" stop-color="#f5b041"/><stop offset="1" stop-color="#f5b041" stop-opacity="0"/></radialGradient>
   </defs>
   <path id="tgl" fill="none" stroke="url(#tg)" stroke-width="12" stroke-opacity=".12" stroke-linecap="round"/>
   <path id="tb" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
   <path id="t2" fill="none" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".5" stroke-linecap="round"/>
+  <path id="t3" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity=".4" stroke-linecap="round"/>
   <circle id="thead" class="hd" r="22" fill="url(#th)"/>
   <circle id="h2" class="hd" r="14" fill="url(#th)"/>
+  <circle id="h3" class="hd" r="12" fill="url(#thw)"/>
 </svg>
 <header class="top">
   <div class="wrap">
@@ -542,37 +545,39 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 (function(){
   var svg=document.getElementById("trail"); if(!svg) return;
   function $(i){return document.getElementById(i);}
-  var tb=$("tb"),tgl=$("tgl"),t2=$("t2"),h1=$("thead"),h2=$("h2"),grad=$("tg");
+  var tb=$("tb"),tgl=$("tgl"),t2=$("t2"),t3=$("t3"),h1=$("thead"),h2=$("h2"),h3=$("h3"),grad=$("tg");
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var L1=0,L2=0,H=0,done=false,t0=performance.now(),INTRO=3500;
+  var L1=0,L2=0,L3=0,H=0,done=false,t0=performance.now(),INTRO=3500;
   function wave(W,h,amp,lam,ph){var d="",cx=W/2;for(var y=0;y<=h;y+=6){d+=(y?"L":"M")+(cx+amp*Math.sin(y/lam*6.2832+ph)).toFixed(1)+" "+y+" ";}return d;}
   function build(){
     svg.style.height="0px";
     var W=document.documentElement.clientWidth;
     H=Math.max(document.documentElement.scrollHeight,window.innerHeight);
     svg.style.height=H+"px"; svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    var amp=Math.min(W*0.4,420), d1=wave(W,H,amp,1200,0.6), d2=wave(W,H,amp*0.8,1500,2.6);
+    var lam=Math.max(1100,W*0.9), d1=wave(W,H,W*0.48,lam,0.6), d2=wave(W,H,W*0.42,lam*1.25,2.6), d3=wave(W,H,W*0.45,lam*0.85,4.4);
     [tb,tgl].forEach(function(p){p.setAttribute("d",d1);});
-    t2.setAttribute("d",d2);
+    t2.setAttribute("d",d2); t3.setAttribute("d",d3);
     grad.setAttribute("y2",H);
-    L1=tb.getTotalLength(); L2=t2.getTotalLength();
+    L1=tb.getTotalLength(); L2=t2.getTotalLength(); L3=t3.getTotalLength();
     [tb,tgl].forEach(function(p){p.style.strokeDasharray=done?"none":L1;});
-    t2.style.strokeDasharray=done?"none":L2;
+    t2.style.strokeDasharray=done?"none":L2; t3.style.strokeDasharray=done?"none":L3;
   }
   function fade(s,L){return Math.max(0,Math.min(1,s/90,(L-s)/90));}
   function frame(now){
     var el=now-t0, i=reduce?1:Math.min(1,el/INTRO), e=1-Math.pow(1-i,3);
     if(!done){
       tb.style.strokeDashoffset=tgl.style.strokeDashoffset=L1*(1-e);
-      t2.style.strokeDashoffset=L2*(1-e);
-      if(i>=1){done=true;[tb,tgl,t2].forEach(function(p){p.style.strokeDasharray="none";p.style.strokeDashoffset=0;});}
+      t2.style.strokeDashoffset=L2*(1-e); t3.style.strokeDashoffset=L3*(1-e);
+      if(i>=1){done=true;[tb,tgl,t2,t3].forEach(function(p){p.style.strokeDasharray="none";p.style.strokeDashoffset=0;});}
     }
     if(done&&!reduce){
-      var tm=(el-INTRO)/1000, s1=(tm*80)%L1, s2=(tm*55+L2*0.5)%L2, p,f;
+      var tm=(el-INTRO)/1000, s1=(tm*80)%L1, s2=(tm*55+L2*0.5)%L2, s3=(tm*65+L3*0.25)%L3, p,f;
       f=fade(s1,L1); h1.style.opacity=f;
       p=tb.getPointAtLength(s1); h1.setAttribute("cx",p.x); h1.setAttribute("cy",p.y);
       f=fade(s2,L2); h2.style.opacity=f;
       p=t2.getPointAtLength(s2); h2.setAttribute("cx",p.x); h2.setAttribute("cy",p.y);
+      f=fade(s3,L3); h3.style.opacity=f;
+      p=t3.getPointAtLength(s3); h3.setAttribute("cx",p.x); h3.setAttribute("cy",p.y);
     }
     if(!(done&&reduce)) requestAnimationFrame(frame);
   }
